@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Weather Info{% endblock title %}
+{% block bgcolor %}skyblue{% endblock bgcolor %}
+{% block content %}
+<form method='POST'>
+    <input type="text" placeholder='City Name', name='city' required />
+    <input type="submit">
+    {% if status is not none%}
+        <p>{{ status }}</p>
+    {% endif %}
+    {% if result is not none %}
+        <p>temp: {{ result.main.temp }}</p>
+        <p>humidity: {{ result.main.humidity }}</p>
+        <p>pressure: {{ result.main.pressure }}</p>
+        <p>description: {{ result.main.temp }}</p>
+        <img src="https://openweathermap.org/img/wn/{{ result.weather.0.icon }}@2x.png">
+    {% endif %}
+</form>
+{% endblock content %}
